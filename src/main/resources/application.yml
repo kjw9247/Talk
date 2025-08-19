@@ -1,0 +1,36 @@
+server:
+  port: 8000
+  servlet:
+    context-path: /
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+logging:
+  pattern:
+    console: "${LOGPATTERN_CONSOLE:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}:%line)-%msg%n}"
+  level:
+    org.springframework.security: ${SPRING_SECURITY_LOG_LEVEL:TRACE}
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3307/tv_step2?characterEncoding=UTF-8&serverTimezone=Asia/Seoul&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: abcd1234
+  jpa:
+    database: mysql
+    #InnoDB - 디폴트값이고 트랜잭션을 지원하는 제품을 의미함.
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    generate-ddl: true
+    hibernate:
+      ddl-auto: update # update, create
+    show-sql: true #ture이면 터미널에 sql문 출력해줌
+#스프링 시큐리티 3.x에서는 32글자 이상 인코딩된 문자열을 제시해야 한다.
+#32글자생성: hellocreateoauthtoken1hellocreateoauthtoken2hellocreateoauthtoken3
+#https://www.base64decode.org/ko/에 넣고 encode클릭하면 결과값을  복사해서
+#붙임
+#JWT서명: JWT는 토큰의 무결성을 보장하기 위해 서명을 사용함. 이 때 서버측은 비밀키(secret)를
+#사용하여 토큰에 서명하고, 클라이언트가 전달한 토큰의 서명이 올바른지 검증함
+jwt:
+  secret: aGVsbG9jcmVhdGVvYXV0aHRva2VuMWhlbGxvY3JlYXRlb2F1dGh0b2tlbjJoZWxsb2NyZWF0ZW9hdXRodG9rZW4z
+  expiration: 3000 #분단위 - 개발할 때 불편하니까 길게 줌
